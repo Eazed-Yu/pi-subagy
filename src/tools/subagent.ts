@@ -8,12 +8,14 @@ export function registerSubagent(pi: ExtensionAPI) {
     name: "subagy",
     label: "Subagy",
     description:
-      "Delegate a self-contained task in the current workspace. agy can edit files and run commands without permission prompts. Use only for trusted tasks.",
+      "Delegate a self-contained task in the current workspace to an agy subagent with its own context. It can explore code, edit files, and run commands without confirmation. Use only for trusted tasks.",
     promptSnippet:
-      "Delegate repetitive bulk work to Gemini Neon (auto-approved edits and commands).",
+      "Delegate codebase exploration, bulk reading, and repetitive work to an independent agy subagent.",
     promptGuidelines: [
-      "Consider subagy for bulk reading, mechanical edits, documentation and basic tests. Keep planning, review and verification with the parent. Specify scope and acceptance criteria and avoid overlapping edits.",
-      "Use subagy_info when choosing a model or checking quota. Use exact IDs including reasoning suffixes. Never delegate secrets.",
+      "Prefer subagy for broad searches, tracing dependencies, and reading many files when a summary can save context. For exploration, request read-only investigation and concise findings with file paths and line numbers.",
+      "Delegate well-defined repetitive edits and documentation with clear scope and acceptance criteria. Avoid overlapping edits. Keep planning, complex reasoning, and final verification with the main agent.",
+      "When delegating tests, specify the behavior and regression each test should catch. Avoid tests that merely mirror the implementation or increase coverage.",
+      "Use subagy_info to discover models or check quota when needed. Use exact model IDs. Never delegate secrets.",
     ],
     parameters: Type.Object(
       {
